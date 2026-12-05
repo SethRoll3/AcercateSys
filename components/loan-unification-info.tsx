@@ -6,7 +6,7 @@ import Link from 'next/link'
 type Info = {
   newLoanId: string; newLoanNumber: string; amount: number; excludedMora: number
   createdAt: string
-  sources: { id: string; loanNumber: string; balance: number; excludedMora: number }[]
+  sources: { id: string; loanNumber: string; loanAmount: number; balance: number; excludedMora: number }[]
 }
 const money = (n: number) => new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' }).format(n)
 
@@ -26,12 +26,12 @@ export function LoanUnificationInfo({ loanId }: { loanId: string }) {
     <h3 className="font-semibold">{isNew ? 'Préstamo creado por unificación' : 'Préstamo unificado'}</h3>
     {!isNew && <p>Nuevo préstamo: <Link className="underline" href={`/dashboard/loans/${info.newLoanId}`}>{info.newLoanNumber}</Link></p>}
     <p>Monto del nuevo préstamo: <strong>{money(info.amount)}</strong></p>
-    <p>Mora total excluida: <strong>{money(info.excludedMora)}</strong></p>
+    <p>Mora total de los préstamos de origen: <strong>{money(info.excludedMora)}</strong></p>
     <p>Fecha de unificación: {new Date(info.createdAt).toLocaleString('es-GT')}</p>
     <div>Préstamos de origen:
       <ul className="ml-5 list-disc">{info.sources.map((source) => <li key={source.id}>
         <Link className="underline" href={`/dashboard/loans/${source.id}`}>{source.loanNumber}</Link>
-        {' · saldo '}{money(source.balance)}{' · mora excluida '}{money(source.excludedMora)}
+        {' · monto '}{money(source.loanAmount)}{' · saldo pendiente '}{money(source.balance)}{' · mora '}{money(source.excludedMora)}
       </li>)}</ul>
     </div>
   </section>

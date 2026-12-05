@@ -228,7 +228,7 @@ export default function LogsPage() {
       payment_schedule: ["loan_number", "count", "schedule_id", "schedule_ids", "loan_id"],
       payments: ["receipt_number", "amount", "payment_id", "loan_id", "schedule_id"],
       payment: ["receipt_number", "amount", "payment_id", "loan_id", "schedule_id"],
-      loan_unifications: ["new_loan_number", "amount_without_mora", "excluded_mora", "actor_name"],
+      loan_unifications: ["new_loan_number", "amount", "amount_without_mora", "excluded_mora", "actor_name"],
     }
 
     const labelMap: Record<string, string> = {
@@ -249,7 +249,9 @@ export default function LogsPage() {
     }
 
     const rawKeys = keysByEntity[entity] || Object.keys(details).filter((k) => k !== "message")
-    const keys = Array.from(new Set(rawKeys)).slice(0, 4)
+    const keys = Array.from(new Set(rawKeys))
+      .filter((key) => details[key] !== undefined && details[key] !== null)
+      .slice(0, 4)
 
     return (
       <div className="space-y-1">
